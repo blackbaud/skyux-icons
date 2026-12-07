@@ -10,7 +10,7 @@ export default defineConfig(() => ({
     reporters: ['default'],
     coverage: {
       reportsDirectory: './coverage/skyux-icons',
-      provider: 'v8' as const,
+      provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
       all: true,
       enabled: true,

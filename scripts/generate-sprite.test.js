@@ -13,112 +13,109 @@ import {
 
 let fluentIconList;
 
-function mockFsAndGlob() {
-  vi.mock('fs-extra', () => ({
-    default: {
-      ensureDir: vi.fn(),
-      readFile: vi.fn(async (path, options) => {
-        let fileContents = '';
+vi.mock('fs-extra', () => ({
+  default: {
+    ensureDir: vi.fn(),
+    readFile: vi.fn(async (path, options) => {
+      let fileContents = '';
 
-        switch (path) {
-          case 'src/svg/test-unbranded-24-line.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="a" fill="#242424"/></svg>`;
-            break;
-          case 'src/svg/test-unbranded-24-solid.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="a-solid" fill="#242424"/></svg>`;
-            break;
-          case 'src/svg/branded/test-branded-20-solid.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="b" fill="#242424"/><path d="c" fill="#fff"/><path d="d" fill="#000"/></svg>`;
-            break;
-          case 'src/svg/branded/test-branded-20-line.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="b-line" fill="#242424"/></svg>`;
-            break;
-          case 'src/svg/multicolor/test-multicolor-24-solid.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="m1" fill="#242424"/><path d="m2" fill="#fff"/></svg>`;
-            break;
-          case 'src/svg/multicolor/test-multicolor-24-line.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="m1-line" fill="#242424"/><path d="m2-line" fill="#fff"/></svg>`;
-            break;
-          case 'src/svg/multicolor/test-multicolor-16-line.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="ml1" fill="#242424"/><path d="ml2" fill="#fff"/></svg>`;
-            break;
-          case 'src/svg/multicolor/test-multicolor-16-solid.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="ml1-solid" fill="#242424"/><path d="ml2-solid" fill="#fff"/></svg>`;
-            break;
-          case 'src/svg/multicolor/test-multicolor-invalid-24-solid.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="mi1" fill="#242424"/><path d="mi2" fill="#fff"/><path d="mi3" fill="#000"/></svg>`;
-            break;
-          case 'src/svg/multicolor/test-multicolor-invalid-24-line.svg':
-            fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="mi1-line" fill="#242424"/><path d="mi2-line" fill="#fff"/></svg>`;
-            break;
-          case 'src/svg/fluent-icon-list.txt':
-            fileContents = fluentIconList.join('\n');
-            break;
-          default:
-            if (path.includes('fluent_1') || path.includes('fluent_2')) {
-              fileContents =
-                '<svg xmlns="http://www.w3.org/2000/svg"><path d="e" fill="#242424"/></svg>';
-            }
-            break;
-        }
-
-        if (options?.encoding === 'utf-8') {
-          return fileContents;
-        }
-
-        return Buffer.from(fileContents, 'utf-8');
-      }),
-      writeFile: vi.fn(),
-    },
-  }));
-
-  vi.mock('glob', () => ({
-    glob: vi
-      .fn()
-      .mockResolvedValue([
-        'src/svg/test-unbranded-24-line.svg',
-        'src/svg/test-unbranded-24-solid.svg',
-        'src/svg/branded/test-branded-20-solid.svg',
-        'src/svg/branded/test-branded-20-line.svg',
-        'src/svg/multicolor/test-multicolor-24-solid.svg',
-        'src/svg/multicolor/test-multicolor-24-line.svg',
-        'src/svg/multicolor/test-multicolor-16-line.svg',
-        'src/svg/multicolor/test-multicolor-16-solid.svg',
-      ]),
-    globIterate: vi.fn(async function* (path) {
       switch (path) {
-        case 'node_modules/@fluentui/svg-icons/icons/*.svg':
-          for (const item of [
-            'node_modules/@fluentui/svg-icons/icons/fluent_1_25_regular.svg',
-            'node_modules/@fluentui/svg-icons/icons/fluent_1_24_filled.svg',
-            'node_modules/@fluentui/svg-icons/icons/fluent_2_24_regular.svg',
-            'node_modules/@fluentui/svg-icons/icons/fluent_2_24_filled.svg',
-          ]) {
-            yield item;
+        case 'src/svg/test-unbranded-24-line.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="a" fill="#242424"/></svg>`;
+          break;
+        case 'src/svg/test-unbranded-24-solid.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="a-solid" fill="#242424"/></svg>`;
+          break;
+        case 'src/svg/branded/test-branded-20-solid.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="b" fill="#242424"/><path d="c" fill="#fff"/><path d="d" fill="#000"/></svg>`;
+          break;
+        case 'src/svg/branded/test-branded-20-line.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="b-line" fill="#242424"/></svg>`;
+          break;
+        case 'src/svg/multicolor/test-multicolor-24-solid.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="m1" fill="#242424"/><path d="m2" fill="#fff"/></svg>`;
+          break;
+        case 'src/svg/multicolor/test-multicolor-24-line.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="m1-line" fill="#242424"/><path d="m2-line" fill="#fff"/></svg>`;
+          break;
+        case 'src/svg/multicolor/test-multicolor-16-line.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="ml1" fill="#242424"/><path d="ml2" fill="#fff"/></svg>`;
+          break;
+        case 'src/svg/multicolor/test-multicolor-16-solid.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="ml1-solid" fill="#242424"/><path d="ml2-solid" fill="#fff"/></svg>`;
+          break;
+        case 'src/svg/multicolor/test-multicolor-invalid-24-solid.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="mi1" fill="#242424"/><path d="mi2" fill="#fff"/><path d="mi3" fill="#000"/></svg>`;
+          break;
+        case 'src/svg/multicolor/test-multicolor-invalid-24-line.svg':
+          fileContents = `<svg xmlns="http://www.w3.org/2000/svg"><path d="mi1-line" fill="#242424"/><path d="mi2-line" fill="#fff"/></svg>`;
+          break;
+        case 'src/svg/fluent-icon-list.txt':
+          fileContents = fluentIconList.join('\n');
+          break;
+        default:
+          if (path.includes('fluent_1') || path.includes('fluent_2')) {
+            fileContents =
+              '<svg xmlns="http://www.w3.org/2000/svg"><path d="e" fill="#242424"/></svg>';
           }
           break;
-        case 'src/svg/**/*.svg':
-          for (const item of [
-            'src/svg/test-unbranded-24-line.svg',
-            'src/svg/test-unbranded-24-solid.svg',
-            'src/svg/branded/test-branded-20-solid.svg',
-            'src/svg/branded/test-branded-20-line.svg',
-            'src/svg/multicolor/test-multicolor-24-solid.svg',
-            'src/svg/multicolor/test-multicolor-24-line.svg',
-            'src/svg/multicolor/test-multicolor-16-line.svg',
-            'src/svg/multicolor/test-multicolor-16-solid.svg',
-          ]) {
-            yield item;
-          }
       }
+
+      if (options?.encoding === 'utf-8') {
+        return fileContents;
+      }
+
+      return Buffer.from(fileContents, 'utf-8');
     }),
-  }));
-}
+    writeFile: vi.fn(),
+  },
+}));
+
+vi.mock('glob', () => ({
+  glob: vi
+    .fn()
+    .mockResolvedValue([
+      'src/svg/test-unbranded-24-line.svg',
+      'src/svg/test-unbranded-24-solid.svg',
+      'src/svg/branded/test-branded-20-solid.svg',
+      'src/svg/branded/test-branded-20-line.svg',
+      'src/svg/multicolor/test-multicolor-24-solid.svg',
+      'src/svg/multicolor/test-multicolor-24-line.svg',
+      'src/svg/multicolor/test-multicolor-16-line.svg',
+      'src/svg/multicolor/test-multicolor-16-solid.svg',
+    ]),
+  globIterate: vi.fn(async function* (path) {
+    switch (path) {
+      case 'node_modules/@fluentui/svg-icons/icons/*.svg':
+        for (const item of [
+          'node_modules/@fluentui/svg-icons/icons/fluent_1_25_regular.svg',
+          'node_modules/@fluentui/svg-icons/icons/fluent_1_24_filled.svg',
+          'node_modules/@fluentui/svg-icons/icons/fluent_2_24_regular.svg',
+          'node_modules/@fluentui/svg-icons/icons/fluent_2_24_filled.svg',
+        ]) {
+          yield item;
+        }
+        break;
+      case 'src/svg/**/*.svg':
+        for (const item of [
+          'src/svg/test-unbranded-24-line.svg',
+          'src/svg/test-unbranded-24-solid.svg',
+          'src/svg/branded/test-branded-20-solid.svg',
+          'src/svg/branded/test-branded-20-line.svg',
+          'src/svg/multicolor/test-multicolor-24-solid.svg',
+          'src/svg/multicolor/test-multicolor-24-line.svg',
+          'src/svg/multicolor/test-multicolor-16-line.svg',
+          'src/svg/multicolor/test-multicolor-16-solid.svg',
+        ]) {
+          yield item;
+        }
+    }
+  }),
+}));
 
 describe('generate-sprites', () => {
   let svg;
   beforeEach(async () => {
-    mockFsAndGlob();
     fluentIconList = ['fluent-1', 'fluent-2'];
     await generateSprite(fluentIconList);
 
@@ -219,9 +216,8 @@ describe('generate-sprites', () => {
 describe('custom icon validation', () => {
   beforeEach(() => {
     // Reset and re-setup mocks for each test to ensure clean state
-    vi.restoreAllMocks();
+    vi.resetAllMocks();
     vi.resetModules();
-    mockFsAndGlob();
   });
   it('should accept valid icon names with correct format', async () => {
     vi.mocked(glob.glob).mockResolvedValue([
@@ -551,7 +547,7 @@ describe('custom icon validation', () => {
 describe('getFluentList', () => {
   beforeEach(() => {
     // Reset and re-setup mocks for each test to ensure clean state
-    vi.restoreAllMocks();
+    vi.resetAllMocks();
     vi.resetModules();
   });
 
@@ -626,9 +622,7 @@ add-circle
 });
 
 describe('getCustomList', () => {
-  beforeEach(() => {
-    mockFsAndGlob();
-  });
+  beforeEach(() => {});
 
   it('should extract unique icon names from properly formatted SVG files', async () => {
     vi.mocked(glob.glob).mockResolvedValue([
@@ -663,6 +657,17 @@ describe('getCustomList', () => {
     const customList = await getCustomList();
 
     expect(customList).toEqual(['test-branded']);
+  });
+
+  it('should ignore files that do not match the naming format', async () => {
+    vi.mocked(glob.glob).mockResolvedValue([
+      'src/svg/test-unbranded-24-line.svg',
+      'src/svg/invalid_name.svg',
+    ]);
+
+    const customList = await getCustomList();
+
+    expect(customList).toEqual(['test-unbranded']);
   });
 
   it('should handle empty file list', async () => {
