@@ -1,7 +1,7 @@
 # Changelog
 
 
-## [11.8.0](https://github.com/blackbaud/skyux-icons/compare/11.7.0...11.8.0) (2026-12-29)
+## [11.8.0](https://github.com/blackbaud/skyux-icons/compare/11.7.0...11.8.0) (2026-12-30)
 
 
 ### Features
